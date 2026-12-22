@@ -1,13 +1,13 @@
-# FitDesk
+# Solo Class HQ
 
-**Your personal fitness class companion — built with love, for a freelance fitness instructor.**
+**Teach. Track. Earn. Classes, clients, and payments for independent fitness instructors.**
 
 <p align="center">
-  <img src="assets/screenshots/welcome.png" width="220" alt="Welcome Screen" />
+  <img src="assets/store/phone-screenshots/01-dashboard.png" width="220" alt="Solo Class HQ dashboard" />
   &nbsp;&nbsp;
-  <img src="assets/screenshots/dashboard.png" width="220" alt="Dashboard" />
+  <img src="assets/store/phone-screenshots/02-calendar.png" width="220" alt="Solo Class HQ calendar" />
   &nbsp;&nbsp;
-  <img src="assets/screenshots/payments.png" width="220" alt="Payments" />
+  <img src="assets/store/phone-screenshots/04-payments.png" width="220" alt="Solo Class HQ payments" />
 </p>
 
 ---
@@ -16,7 +16,7 @@
 
 My wife Khushi is a freelance Yoga, Zumba, and Dance Fitness instructor. She also runs personal training sessions at the gym. Over time I noticed her juggling multiple WhatsApp chats, notebooks, and her own memory just to track which manager assigned which class, when it was, and whether she'd been paid.
 
-So I built FitDesk — a simple, local-first Android app that puts everything in one place: classes, clients, schedules, and payments. No account. No cloud. No subscription. Just her phone.
+So I built Solo Class HQ — formerly FitDesk — a simple, local-first Android app that puts everything in one place: classes, clients, schedules, and payments. No account. No cloud. No subscription. Just her phone.
 
 ---
 
@@ -36,11 +36,9 @@ So I built FitDesk — a simple, local-first Android app that puts everything in
 - **Export / Import** — SQLite backup files so data is never lost; imports refresh backup reminder state after restore
 
 <p align="center">
-  <img src="assets/screenshots/calendar.png" width="220" alt="Calendar" />
+  <img src="assets/store/phone-screenshots/03-class-details.png" width="220" alt="Solo Class HQ class details" />
   &nbsp;&nbsp;
-  <img src="assets/screenshots/class-details.png" width="220" alt="Session Detail" />
-  &nbsp;&nbsp;
-  <img src="assets/screenshots/settings.png" width="220" alt="Settings" />
+  <img src="assets/store/phone-screenshots/05-notifications.png" width="220" alt="Solo Class HQ notifications" />
 </p>
 
 ---
@@ -52,7 +50,7 @@ So I built FitDesk — a simple, local-first Android app that puts everything in
 No login. No analytics. No backend server. Everything is stored locally using SQLite on your phone. Export your data anytime from Settings → Export / Import.
 
 <p align="center">
-  <img src="assets/screenshots/data-privacy.png" width="220" alt="Your Data, Your Device" />
+  <img src="assets/store/phone-screenshots/06-data-privacy.png" width="220" alt="Solo Class HQ data privacy settings" />
 </p>
 
 ---
@@ -99,7 +97,7 @@ Backups are exported from Settings → Data as `.fitdeskbackup` SQLite database 
 
 ## Release Workflow
 
-FitDesk includes a release helper that builds the Android app, creates release notes from git commits, and tags the release.
+Solo Class HQ includes a release helper that builds the Android app, creates release notes from git commits, and tags the release.
 
 For Play Store uploads, use the default Android App Bundle (`.aab`) format:
 
@@ -108,6 +106,14 @@ npm run release -- --version 1.2.3 --version-code 6 --update-version --commit-ve
 ```
 
 This updates the app version files and in-app What's New notes, commits the version bump, builds `bundleRelease`, generates notes in `dist/releases/`, creates an annotated tag like `v1.2.3`, and publishes a GitHub release when the `gh` CLI is available.
+
+To use curated GitHub release notes instead of generating them from commit messages, save the Markdown in the repository and pass it to the release command:
+
+```bash
+npm run release -- --version 1.5.0 --version-code 9 --update-version --commit-version --notes-file release-notes/v1.5.0.md --github-release
+```
+
+When `src/constants/releases.ts` already contains an entry for the requested version, the release helper preserves that curated in-app entry.
 
 For a local APK build instead:
 

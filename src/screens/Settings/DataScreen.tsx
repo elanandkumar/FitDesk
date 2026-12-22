@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { ActivityIndicator, Text } from 'react-native-paper';
 import { useAppTheme } from '../../theme';
-import { AppThemeColors, BrandCore, Radius, Spacing, Typography } from '../../theme/brandColors';
+import { AppThemeColors, BrandCore, Elevation, Radius, Spacing, Typography } from '../../theme/brandColors';
 import AppButton from '../../components/common/AppButton';
 import AppIcon from '../../components/common/AppIcon';
 import AppModal from '../../components/common/AppModal';
@@ -62,7 +62,7 @@ export default function DataScreen() {
       <View style={styles.card}>
         <Text style={styles.sectionTitle}>Export</Text>
         <Text variant="bodySmall" style={styles.sectionDesc}>
-          Save all your FitDesk data as a backup file. Share it to cloud storage or another device.
+          Save all your Solo Class HQ data as a backup file. Share it to cloud storage or another device.
         </Text>
         {exporting ? (
           <ActivityIndicator animating color={accentPalette.main} />
@@ -74,7 +74,7 @@ export default function DataScreen() {
       <View style={styles.card}>
         <Text style={styles.sectionTitle}>Import</Text>
         <Text variant="bodySmall" style={styles.sectionDesc}>
-          Restore from a FitDesk backup. Older backups are still supported. All existing data will be replaced.
+          Restore from a Solo Class HQ or legacy FitDesk backup. All existing data will be replaced.
         </Text>
         <View style={styles.warningBox}>
           <AppIcon name="warning" size={18} color={BrandCore.orange} style={styles.warningIcon} />
@@ -121,15 +121,11 @@ const createStyles = (colors: AppThemeColors) => StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: Spacing.lg, gap: Spacing.lg },
   card: {
+    ...Elevation.flat,
     backgroundColor: colors.surface,
-    borderRadius: Radius.item,
+    borderRadius: Radius.card,
     borderWidth: 1,
     borderColor: colors.border,
-    elevation: 4,
-    shadowColor: colors.shadow,
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
     padding: Spacing.lg,
     gap: Spacing.lg,
   },

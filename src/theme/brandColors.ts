@@ -7,6 +7,21 @@ export const BrandCore = {
   orange: '#FF7A00',
 } as const;
 
+export const Elevation = {
+  flat: {
+    elevation: 0,
+    shadowOpacity: 0,
+    shadowRadius: 0,
+    shadowOffset: { width: 0, height: 0 },
+  },
+  interactive: {
+    elevation: 1,
+    shadowOpacity: 0.08,
+    shadowRadius: 3,
+    shadowOffset: { width: 0, height: 1 },
+  },
+} as const;
+
 export interface AppThemeColors {
   background: string;
   surface: string;
@@ -72,12 +87,12 @@ export const Gradients = {
 
 export const AccentPalettes = {
   purple: {
-    label: 'Violet',
-    main: '#7C3AED',
-    accent: '#B91C5C',
-    warm: '#C65300',
-    textAccent: '#A78BFA',
-    gradient: ['#7C3AED', '#B91C5C', '#C65300'] as const,
+    label: 'Solo Violet',
+    main: '#6724F9',
+    accent: '#8848FF',
+    warm: '#F06432',
+    textAccent: '#B69BFF',
+    gradient: ['#8848FF', '#6724F9', '#F06432'] as const,
   },
   ocean: {
     label: 'Ocean',
@@ -103,6 +118,14 @@ export const AccentPalettes = {
     textAccent: '#93C5FD',
     gradient: ['#2563EB', '#0F766E', '#5B21B6'] as const,
   },
+  graphite: {
+    label: 'Graphite',
+    main: '#475569',
+    accent: '#64748B',
+    warm: '#6724F9',
+    textAccent: '#CBD5E1',
+    gradient: ['#475569', '#64748B', '#6724F9'] as const,
+  },
 } as const;
 
 export type AccentKey = keyof typeof AccentPalettes;
@@ -117,16 +140,18 @@ export interface AccentPalette {
 
 const AccentTextByMode = {
   light: {
-    purple: '#6530C9',
+    purple: '#5B1ED6',
     ocean: '#006C75',
     rose: '#B01858',
     ember: '#1D4ED8',
+    graphite: '#334155',
   },
   dark: {
     purple: AccentPalettes.purple.textAccent,
     ocean: AccentPalettes.ocean.textAccent,
     rose: AccentPalettes.rose.textAccent,
     ember: AccentPalettes.ember.textAccent,
+    graphite: AccentPalettes.graphite.textAccent,
   },
 } as const satisfies Record<ResolvedThemeMode, Record<AccentKey, string>>;
 
@@ -171,14 +196,17 @@ export function getBadgeTones(mode: ResolvedThemeMode): ResolvedBadgeTones {
 /** @deprecated Dark-only compatibility export. Use getBadgeTones(mode). */
 export const BadgeTones = BadgeTonePalettes.dark;
 
+const DEFAULT_RADIUS = 8;
+
 export const Radius = {
-  xs:   2,   // accent lines, tiny indicators
-  sm:   6,   // chips, segment items
-  md:   8,   // icon backgrounds, small boxes, picker fields
-  lg:   12,  // buttons, searchbars, modals
-  card: 16,  // section cards, info cards
-  item: 20,  // list item cards
-  hero: 24,  // hero sections, large containers
+  default: DEFAULT_RADIUS,
+  // Compatibility aliases: every non-circular surface uses the same radius.
+  xs: DEFAULT_RADIUS,
+  sm: DEFAULT_RADIUS,
+  md: DEFAULT_RADIUS,
+  lg: DEFAULT_RADIUS,
+  card: DEFAULT_RADIUS,
+  hero: DEFAULT_RADIUS,
   full: 999, // pills, badges, circles
 } as const;
 
